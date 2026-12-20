@@ -1,134 +1,59 @@
 # 🎄 Christmas Jeopardy
 
-A festive, browser-based Jeopardy-style trivia game for Christmas parties, family gatherings, and holiday game nights. **Contestants see the game board on a smart TV while the host keeps the answer key open on a phone.**
+A festive, browser-based trivia game for Christmas parties, family gatherings, and holiday game nights! Play on a **smart TV** while the host keeps a separate **answer key on their phone**.
 
-## 🎅 How the two-screen setup works
+## 🎮 Play now
 
-| Screen | File | Who uses it |
-| --- | --- | --- |
-| 📺 Smart TV (or computer connected to TV) | `christmas-jeopardy.html` | Contestants watch the board, clues, and scores. |
-| 📱 Host's phone | `christmas-jeopardy-host-key.html` | Host privately looks up answers by round, category, and dollar value. |
+### 📺 [PLAY CHRISTMAS JEOPARDY](https://beeswarm25.github.io/christmas-jeopardy/christmas-jeopardy.html)
+**Game board for the smart TV or a computer connected to the TV.**
 
-**Important:** These are two independent pages. The phone answer key does **not** control or synchronize with the TV game. Use the TV browser, a mouse, or a connected computer to select clues, reveal answers, and award points.
+### 📱 [OPEN HOST ANSWER KEY](https://beeswarm25.github.io/christmas-jeopardy/christmas-jeopardy-host-key.html)
+**Mobile-friendly answers for the host. Keep this page private from contestants!**
 
-## 🚀 Quick start
+> **Note:** The game and answer key are separate pages. The phone does not control or synchronize with the TV. Operate the board and scores on the TV or connected computer.
 
-1. Open `# 🎄 Christmas Jeopardy
+## 🎅 How to host a game
 
-A festive, browser-based Jeopardy-style trivia game for Christmas parties, family gatherings, and holiday game nights. **Contestants see the game board on a smart TV while the host keeps the answer key open on a phone.**
+1. Open the **[game board](https://beeswarm25.github.io/christmas-jeopardy/christmas-jeopardy.html)** on your smart TV's browser, or on a laptop connected to your TV with HDMI or casting.
+2. Open the **[host answer key](https://beeswarm25.github.io/christmas-jeopardy/christmas-jeopardy-host-key.html)** on your phone. Don't show it to players.
+3. Rename the teams on the board if you like. The game starts with three teams and supports **2–6 teams**.
+4. Select a category and dollar-value tile to show a clue. Read it aloud and let teams answer.
+5. On your phone, find the answer under the matching **round, category, and dollar value**.
+6. When ready, select **Show answer** on the TV. Use the **+** or **−** scoring buttons, then **Back to board**.
+7. Select **Next round** to move to Double Jeopardy, then Final Jeopardy.
+8. In Final Jeopardy, enter eligible teams' wagers, reveal the clue and answer, score the wagers, and select **Crown the winner**.
 
-## 🎅 How the two-screen setup works
+## ✨ Features
 
-| Screen | File | Who uses it |
-| --- | --- | --- |
-| 📺 Smart TV (or computer connected to TV) | `christmas-jeopardy.html` | Contestants watch the board, clues, and scores. |
-| 📱 Host's phone | `christmas-jeopardy-host-key.html` | Host privately looks up answers by round, category, and dollar value. |
+- 🎄 **Jeopardy:** 5 categories with 5 clues each ($100–$500)
+- 🎁 **Double Jeopardy:** 5 more categories with 5 clues each ($200–$1,000)
+- ⭐ **Daily Doubles:** 1 in Jeopardy and 2 in Double Jeopardy, placed randomly
+- 🏆 **Final Jeopardy:** Wagers and winner announcement
+- 👥 **Team scoring:** 2–6 teams with editable names
+- 📱 **Phone-friendly answer key:** Organized by round, category, and dollar value
+- 🎅 Festive Christmas-themed design
 
-**Important:** These are two independent pages. The phone answer key does **not** control or synchronize with the TV game. Use the TV browser, a mouse, or a connected computer to select clues, reveal answers, and award points.
+## 📺 Tips for the best experience
 
-## 🚀 Quick start
+- Test both links before the party.
+- A laptop connected to the TV via HDMI may be easier to control than a smart TV browser.
+- Keep the host's phone out of sight so answers remain a surprise.
+- The TV game has a **Show answer** button, so wait until contestants finish answering before selecting it.
+- The game does not save progress across page reloads. Avoid refreshing mid-game.
+- Use **New game** only when you want to reset the scores and board.
 
-1. Open `christmas-jeopardy.html` in a browser on your smart TV, or open it on a laptop and connect the laptop to your TV with HDMI or screen casting.
-2. Open `christmas-jeopardy-host-key.html` on the host's phone.
-3. Keep the phone screen private so contestants cannot see the answers.
-4. On the game screen, rename teams if desired and use **Add team** or **Remove last team** (2–6 teams).
-5. Select a category and dollar-value tile to display a clue. Read it aloud and let teams answer.
-6. Check the phone's answer key using the same **round, category, and dollar value**.
-7. Use **Show answer** on the TV when ready, then use the **+** or **−** buttons to update team scores. Select **Back to board** to continue.
-8. Use **Next round** to move to Double Jeopardy, then Final Jeopardy. At the end, use **Crown the winner**.
+## 📁 Files
 
-> **Host tip:** The TV game itself contains a **Show answer** button. Wait until everyone has answered before pressing it.
+| File | Purpose |
+| --- | --- |
+| `christmas-jeopardy.html` | Main game board for contestants |
+| `christmas-jeopardy-host-key.html` | Host's mobile answer reference |
+| `README.md` | Game links and instructions |
 
-## 🌐 Publish with GitHub Pages
+## 🔒 A note about the answer key
 
-1. Create a GitHub repository and upload both HTML files, keeping their filenames unchanged.
-2. In the repository, go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select your main branch and **/(root)**, then save.
-4. Once GitHub Pages is live, open these URLs (replace `USERNAME` and `REPOSITORY`):
+The host answer key is on a **public GitHub Pages URL**. It is intended to stay off the TV, but it is **not password-protected**. Anyone with its link can see the answers. Share it only with the host if you want to avoid spoilers.
 
-   - **TV game:** `https://beeswarm25.github.io/christmas-jeopardy/christmas-jeopardy.html`
-   - **Phone answer key:** `https://beeswarm25.github.io/christmas-jeopardy/christmas-jeopardy-host-key.html`
+---
 
-5. Bookmark the game on your TV device and the answer key on your phone.
-
-**Privacy warning:** A GitHub Pages site is publicly accessible. Anyone with the answer-key URL, or access to the published repository, can read the answers. Keeping the page off the TV does not make it secret. If surprise matters, share the answer key only with the host and consider keeping it off the public site.
-
-## 🎯 Game features
-
-- **Jeopardy:** 5 categories × 5 clues, worth $100–$500.
-- **Double Jeopardy:** 5 new categories × 5 clues, worth $200–$1,000.
-- **Daily Doubles:** 1 randomly placed in Jeopardy and 2 in Double Jeopardy, with team-specific wagers.
-- **Final Jeopardy:** A final clue with wagers for teams that have a positive score.
-- **Team scoring:** Start with 3 teams; support 2–6, editable names, and positive or negative scores.
-- **Mobile host key:** Answers grouped by round and category, with clue text for easy matching.
-- **Festive styling:** Holiday colors and animated Christmas lights (with reduced-motion support).
-
-## 🛠 Requirements and notes
-
-- No installation, backend, or account required to open the HTML files locally.
-- A modern browser is recommended. The game loads Google Fonts when internet access is available; fallback fonts are provided.
-- The TV game and phone key do not share state, scores, or clue progress.
-- **New game** resets the game and scores. Refreshing or closing the game page also loses the current session; there is no save/resume feature.
-- For the best TV experience, use a laptop connected by HDMI if the smart TV browser is difficult to navigate. Full-screen browser mode may help.
-
-## 📁 Repository files
-
-```text
-christmas-jeopardy.html           # Main game board for TV
-christmas-jeopardy-host-key.html  # Private host reference for phone
-README.md                         # Setup and gameplay instructions
-```
-
-## 🎁 Hosting tips
-
-- Test both pages before guests arrive.
-- Keep the host's phone out of view of the contestants.
-- Have one person operate the game board and update scores.
-- Choose whether to accept close variations of an answer before play begins.
-
-**Merry Christmas and happy playing!** 🎄
-` in a browser on your smart TV, or open it on a laptop and connect the laptop to your TV with HDMI or screen casting.
-2. Open `christmas-jeopardy-host-key.html` on the host's phone.
-3. Keep the phone screen private so contestants cannot see the answers.
-4. On the game screen, rename teams if desired and use **Add team** or **Remove last team** (2–6 teams).
-5. Select a category and dollar-value tile to display a clue. Read it aloud and let teams answer.
-6. Check the phone's answer key using the same **round, category, and dollar value**.
-7. Use **Show answer** on the TV when ready, then use the **+** or **−** buttons to update team scores. Select **Back to board** to continue.
-8. Use **Next round** to move to Double Jeopardy, then Final Jeopardy. At the end, use **Crown the winner**.
-
-> **Host tip:** The TV game itself contains a **Show answer** button. Wait until everyone has answered before pressing it.
-
-## 🎯 Game features
-
-- **Jeopardy:** 5 categories × 5 clues, worth $100–$500.
-- **Double Jeopardy:** 5 new categories × 5 clues, worth $200–$1,000.
-- **Daily Doubles:** 1 randomly placed in Jeopardy and 2 in Double Jeopardy, with team-specific wagers.
-- **Final Jeopardy:** A final clue with wagers for teams that have a positive score.
-- **Team scoring:** Start with 3 teams; support 2–6, editable names, and positive or negative scores.
-- **Mobile host key:** Answers grouped by round and category, with clue text for easy matching.
-- **Festive styling:** Holiday colors and animated Christmas lights (with reduced-motion support).
-
-## 🛠 Requirements and notes
-
-- No installation, backend, or account required to open the HTML files locally.
-- A modern browser is recommended. The game loads Google Fonts when internet access is available; fallback fonts are provided.
-- The TV game and phone key do not share state, scores, or clue progress.
-- **New game** resets the game and scores. Refreshing or closing the game page also loses the current session; there is no save/resume feature.
-- For the best TV experience, use a laptop connected by HDMI if the smart TV browser is difficult to navigate. Full-screen browser mode may help.
-
-## 📁 Repository files
-
-```text
-christmas-jeopardy.html           # Main game board for TV
-christmas-jeopardy-host-key.html  # Private host reference for phone
-README.md                         # Setup and gameplay instructions
-```
-
-## 🎁 Hosting tips
-
-- Test both pages before guests arrive.
-- Keep the host's phone out of view of the contestants.
-- Have one person operate the game board and update scores.
-- Choose whether to accept close variations of an answer before play begins.
-
-**Merry Christmas and happy playing!** 🎄
+**🎄 Merry Christmas and happy playing! 🎄**
