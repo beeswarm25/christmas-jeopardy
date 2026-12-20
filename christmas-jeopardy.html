@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas Jeopardy</title>
+<meta name="claude:search" content="A Jeopardy-style Christmas trivia game for parties. Five categories with five clues each, from reindeer to holiday movies. Pick a tile, read the clue, reveal the answer and score teams. Deep green board with gold dollar values.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f2a20; --tile:#17402f; --tile-hi:#1f5640; --ink:#fdf6e3; --gold:#f2c14e; --red:#b3202f; --red-hi:#d02b3c; --used:#0b1f17; --muted:#a9c4b5; --panel:#fdf6e3; --panel-ink:#1c2a22;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0a1f17;--tile:#123826;--used:#07150f}}
+:root[data-theme="dark"]{--bg:#0a1f17;--tile:#123826;--used:#07150f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;min-height:100vh;padding:10vh 10vw;display:flex;flex-direction:column}
+h1{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;font-size:clamp(1.6rem,3vw,3.2rem);margin:0;color:var(--gold);letter-spacing:.01em}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0 0 1.5vh}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--muted);border-radius:8px;padding:8px 14px;font-weight:700}
+.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;width:100%;margin:0 0 1.5vh}
+.team{background:var(--tile);border-left:6px solid var(--red);border-radius:6px;padding:8px 12px}
+.team:nth-child(2){border-color:var(--gold)}
+.team:nth-child(3){border-color:#5fb98a}
+.team input{width:100%;background:transparent;border:0;border-bottom:1px dashed var(--muted);color:var(--ink);font:800 clamp(1rem,1.8vw,2rem) 'Nunito',sans-serif;padding:2px 0}
+.score{font-family:'Alfa Slab One',Georgia,serif;font-size:clamp(1.8rem,3.2vw,3.6rem);color:var(--gold)}
+.score.neg{color:#ff8a8a}
+.wrap{flex:1;display:flex;width:100%;overflow-x:auto;min-height:60vh}
+.board{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:1vmin;min-width:640px;flex:1;grid-template-rows:auto repeat(5,1fr)}
+.cat{background:var(--red);color:#fff;font-weight:800;text-align:center;display:flex;align-items:center;justify-content:center;padding:1vh .6vw;border-radius:6px;font-size:clamp(1rem,1.9vw,2.4rem);line-height:1.2}
+.tile{background:var(--tile);color:var(--gold);border:2px solid var(--tile-hi);border-radius:6px;font-family:'Alfa Slab One',Georgia,serif;font-size:clamp(1.5rem,4.1vw,5.4rem);min-height:0}
+.tile:hover:not(:disabled){background:var(--tile-hi)}
+.tile:disabled{background:var(--used);border-color:var(--used);color:transparent;cursor:default}
+dialog{border:0;padding:0;background:transparent;max-width:min(80vw,80vh);width:100%;color:var(--panel-ink)}
+dialog::backdrop{background:rgba(5,15,10,.8)}
+.card{background:var(--panel);border-radius:12px;padding:3vmin;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:center;border-top:10px solid var(--red)}
+.card>.primary,.card>.dk{align-self:flex-start}
+.meta{font-weight:800;color:var(--red);margin:0 0 1.5vmin;font-size:clamp(1rem,1.8vw,2rem)}
+.clue{font-family:'Alfa Slab One',Georgia,serif;font-size:clamp(1.5rem,4.6vmin,4.2rem);line-height:1.3;margin:0 0 3vmin}
+.answer{font-size:clamp(1.3rem,3.4vmin,3rem);font-weight:800;background:#e6f3ea;border-left:6px solid #2e7d52;padding:12px 14px;border-radius:4px;margin:0 0 16px}
+.primary{background:var(--red);color:#fff;border:0;border-radius:8px;padding:1.4vmin 2.4vmin;font-weight:800;font-size:clamp(1rem,1.8vw,2rem)}
+.primary:hover{background:var(--red-hi)}
+.award{display:grid;gap:8px;margin-bottom:16px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row b{flex:1;min-width:90px;font-size:clamp(1rem,1.8vw,2rem)}
+.plus,.minus{border:0;border-radius:6px;padding:1vmin 1.8vmin;font-weight:800;color:#fff;font-size:clamp(1rem,1.7vw,1.9rem)}
+.plus{background:#2e7d52}.minus{background:#8a2a2a}
+.plus:disabled,.minus:disabled{opacity:.35;cursor:default}
+.hidden{display:none}
+.hint{color:var(--muted);text-align:center;margin:14px 0 0;font-size:.95rem}
+.rnd{font-weight:800;color:var(--gold)}
+.banner{width:100%;margin:1.5vh 0;text-align:center}
+input[type=number]{font:800 1.1rem 'Nunito',sans-serif;width:130px;padding:8px;border:2px solid #9bb;border-radius:6px}
+.pickt{background:#e6f3ea;color:var(--panel-ink);border:2px solid #2e7d52;border-radius:6px;padding:8px 12px;font-weight:800}
+.pickt.on{background:#2e7d52;color:#fff}
+.dk{color:var(--panel-ink);border-color:#6a7a70;margin-top:14px}
+#lights{position:fixed;inset:0;pointer-events:none;z-index:0}
+#lights:before{content:"";position:absolute;inset:4%;margin:-1px;border:2px solid #1d5a3f}
+#lights i{position:absolute;width:2.2vmin;height:3vmin;margin:-1.5vmin 0 0 -1.1vmin;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 1.6vmin .6vmin var(--c);animation:tw 1.8s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.85);box-shadow:0 0 .6vmin .1vmin var(--c)}}
+@media (prefers-reduced-motion:reduce){#lights i{animation:none}}
+.clue,.cat,#fq,#ddt{text-wrap:balance}
+.answer,#fa,.meta{text-wrap:pretty}
+.card{justify-content:flex-start}
+#reveal,#done{background:#4a7c5f}
+#reveal:hover,#done:hover{background:#3f6c52}
+.team:nth-child(4){border-color:#4cb8ff}.team:nth-child(5){border-color:#c58bff}.team:nth-child(6){border-color:#ff9a4d}
+.card .meta,.card .clue{text-align:center}
+#cluearea:not(.hidden){flex:1;display:flex;flex-direction:column}
+#cluearea:not(.hidden):before{content:"";flex:1}
+#cluearea:not(.hidden):after{content:"";flex:1;order:1}
+#cluearea>.primary,#scoring{order:2}
+#cluearea>.primary{align-self:center}
+#done{display:block;margin:0 auto}
+#wager:not(.hidden),#fwag:not(.hidden),#fclue:not(.hidden){flex:1;display:flex;flex-direction:column;justify-content:center}
+#wager .primary,#fwag .primary,#fclue .primary{align-self:center}
+.card>.dk{align-self:center}
+</style>
+</head>
+<body>
+<div id="lights" aria-hidden="true"></div>
+<header>
+  <h1>Christmas Jeopardy</h1>
+  <span class="row"><span class="rnd" id="rnd"></span><button class="ghost" id="addt">Add team</button><button class="ghost" id="remt">Remove last team</button><button class="ghost" id="next">Next round</button><button class="ghost" id="reset">New game</button></span>
+</header>
+<section class="teams" id="teams" aria-label="Teams"></section>
+<div class="wrap"><div class="board" id="board"></div></div>
+<div class="banner hidden" id="banner"></div>
+
+
+<dialog id="dlg" aria-labelledby="clue">
+  <div class="card">
+    <p class="meta" id="meta"></p>
+    <div class="hidden" id="wager">
+      <p class="clue" id="ddt">Daily Double!</p>
+      <div class="row" id="ddteams"></div>
+      <p id="ddmax"></p>
+      <div class="row"><input type="number" id="ddamt" min="0" value="0" aria-label="Wager"><button class="primary" id="ddgo">Lock wager</button></div>
+    </div>
+    <div id="cluearea">
+    <p class="clue" id="clue"></p>
+    <p class="answer hidden" id="answer"></p>
+    <button class="primary" id="reveal">Show answer</button>
+    <div class="hidden" id="scoring">
+      <div class="award" id="award"></div>
+      <button class="primary" id="done">Back to board</button>
+    </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="fin" aria-label="Final Jeopardy">
+  <div class="card">
+    <p class="meta">Final Jeopardy: <span id="fcat"></span></p>
+    <div id="fwag"><p>Enter each team’s secret wager. Teams with $0 or less sit out.</p><div class="award" id="fw"></div><button class="primary" id="fgo">Lock wagers and show clue</button></div>
+    <div class="hidden" id="fclue"><p class="clue" id="fq"></p><p class="answer hidden" id="fa"></p><button class="primary" id="fshow">Show answer</button><div class="award hidden" id="fj"></div><p class="clue hidden" id="fwin"></p></div>
+    <button class="ghost dk" id="fclose">Close</button>
+  </div>
+</dialog>
+
+<script>
+const DATA=[
+ {c:"Reindeer & Santa",q:[
+  ["This reindeer has a glowing red nose.","Rudolph"],
+  ["Not counting Rudolph, this many reindeer pull Santa’s sleigh.","Eight"],
+  ["Donner’s name is the German word for this kind of storm noise.","Thunder"],
+  ["Santa’s workshop is traditionally located here.","The North Pole"],
+  ["Rudolph was created in 1939 for a coloring book from this retailer.","Montgomery Ward"]]},
+ {c:"Christmas Songs",q:[
+  ["In “Jingle Bells,” you ride in this type of sleigh.","A one-horse open sleigh"],
+  ["This song counts up gifts from “my true love,” ending with a partridge in a pear tree.","The Twelve Days of Christmas"],
+  ["Bing Crosby’s 1942 song about wishing for snow is one of the best-selling singles ever.","White Christmas"],
+  ["Mariah Carey’s hit says “All I Want for Christmas Is ___.”","You"],
+  ["“Silent Night” was first performed in 1818 in this country.","Austria"]]},
+ {c:"Holiday Movies",q:[
+  ["Tim Allen becomes Santa after a man falls off his roof in this movie.","The Santa Clause"],
+  ["Tom Hanks plays the conductor on a magical train headed to the North Pole.","The Polar Express"],
+  ["Bill Murray plays a cynical TV executive visited by three ghosts in this 1988 comedy.","Scrooged"],
+  ["In Miracle on 34th Street, Kris Kringle works as Santa at this New York department store.","Macy’s"],
+  ["In The Nightmare Before Christmas, Jack Skellington is the Pumpkin King of this town.","Halloween Town"]]},
+ {c:"Around the World",q:[
+  ["You’re supposed to kiss under this plant.","Mistletoe"],
+  ["Sinterklaas is celebrated each December in this country.","The Netherlands"],
+  ["The poinsettia is native to this country.","Mexico"],
+  ["Many families in this country eat fried chicken from KFC on Christmas Eve.","Japan"],
+  ["The Twelve Days of Christmas end on this date.","January 6"]]},
+ {c:"Treats & Drinks",q:[
+  ["This spiced cookie is shaped like a person and decorated with icing.","A gingerbread man"],
+  ["This creamy holiday drink is made with milk, cream, sugar and eggs.","Eggnog"],
+  ["This striped peppermint candy is shaped like a shepherd’s crook.","A candy cane"],
+  ["In Britain, this dessert is doused in brandy and set on fire.","Christmas pudding"],
+  ["This tall, fruit-studded sweet bread comes from Milan.","Panettone"]]}
+];
+const DATA2=[
+ {c:"Carols & Classics",q:[
+  ["Frosty came to life when someone put a magic one of these on his head.","A silk hat"],
+  ["This carol mentions the little Lord Jesus asleep on the hay.","Away in a Manger"],
+  ["She sang “Rockin’ Around the Christmas Tree” in 1958 at age 13.","Brenda Lee"],
+  ["“Carol of the Bells” is based on a folk chant from this country.","Ukraine"],
+  ["Good King Wenceslas looked out on the feast of this saint.","Saint Stephen"]]},
+ {c:"Christmas History",q:[
+  ["Christmas is celebrated on this date.","December 25"],
+  ["Charles Dickens wrote this 1843 novella featuring Scrooge.","A Christmas Carol"],
+  ["He is traditionally credited with writing “A Visit from St. Nicholas.”","Clement Clarke Moore"],
+  ["Christmas became a US federal holiday in this year.","1870"],
+  ["Soldiers paused fighting for the Christmas Truce of 1914 during this war.","World War I"]]},
+ {c:"Winter Wonderland",q:[
+  ["A snowflake has this many sides or arms.","Six"],
+  ["This snowman in Frozen loves warm hugs.","Olaf"],
+  ["The famous Rockefeller Center rink and tree are in this city.","New York City"],
+  ["The shortest day of the year, around December 21, has this name.","The winter solstice"],
+  ["Saint Lucia’s Day is celebrated with candle crowns in this country.","Sweden"]]},
+ {c:"Deck the Halls",q:[
+  ["Strings of these glowing things wrap around trees.","Lights"],
+  ["This plant has red and green leaves and is a holiday favorite.","Poinsettia"],
+  ["This circle of evergreens hangs on doors.","A wreath"],
+  ["Tinsel was originally made from this shiny metal.","Silver"],
+  ["Glass tree ornaments became famous in this country, in the town of Lauscha.","Germany"]]},
+ {c:"Santa Worldwide",q:[
+  ["In Britain, Santa is called Father this.","Father Christmas"],
+  ["In Italy, a kindly witch named La ___ brings gifts on January 6.","Befana"],
+  ["In France, Santa is called Père this.","Père Noël"],
+  ["This city in Finnish Lapland calls itself Santa’s official hometown.","Rovaniemi"],
+  ["The real St. Nicholas was a bishop in Myra, in what is now this country.","Turkey"]]}
+];
+const FINAL={c:"Twelve Days of Christmas",q:"On the tenth day of Christmas, my true love gave to me ten of these.",a:"Lords a-leaping"};
+let teams, used, cur, round=1, dd, pick=null;
+const $=id=>document.getElementById(id);
+
+const board=()=>round===1?DATA:DATA2, mult=()=>round===1?100:200;
+function setup(){
+  used=new Set();dd=new Set();
+  const n=round===1?1:2;
+  while(dd.size<n)dd.add(Math.floor(Math.random()*5)+"-"+Math.floor(Math.random()*4+1));
+  renderBoard();
+}
+function init(){
+  teams=[{n:"Team Rudolph",s:0},{n:"Team Dasher",s:0},{n:"Team Blitzen",s:0}];
+  round=1;setup();renderTeams();
+}
+function renderTeams(){
+  const el=$("teams");el.innerHTML="";
+  teams.forEach((t,i)=>{
+    const d=document.createElement("div");d.className="team";
+    const inp=document.createElement("input");inp.value=t.n;inp.setAttribute("aria-label","Team "+(i+1)+" name");
+    inp.oninput=()=>{t.n=inp.value;};
+    const sc=document.createElement("div");sc.className="score";sc.id="s"+i;
+    d.append(inp,sc);el.append(d);
+  });
+  updateScores();
+}
+function updateScores(){
+  teams.forEach((t,i)=>{const e=$("s"+i);e.textContent=(t.s<0?"-":"")+"$"+Math.abs(t.s);e.className="score"+(t.s<0?" neg":"");});
+}
+function renderBoard(){
+  const bd=$("board");bd.innerHTML="";
+  $("rnd").textContent=round===1?"Jeopardy!":round===2?"Double Jeopardy!":"Final Jeopardy!";
+  $("next").textContent=round===1?"Next round":"Final Jeopardy";
+  board().forEach(d=>{const c=document.createElement("div");c.className="cat";c.textContent=d.c;bd.append(c);});
+  for(let r=0;r<5;r++)board().forEach((d,ci)=>{
+    const k=ci+"-"+r,btn=document.createElement("button");
+    btn.className="tile";btn.textContent="$"+(r+1)*mult();btn.disabled=used.has(k);
+    btn.setAttribute("aria-label",d.c+" for $"+(r+1)*mult());
+    btn.onclick=()=>openClue(ci,r);bd.append(btn);
+  });
+  const bn=$("banner");
+  if(used.size===25){
+    bn.classList.remove("hidden");bn.innerHTML="";
+    const g=document.createElement("button");g.className="primary";
+    g.textContent=round===1?"Start Double Jeopardy":"Go to Final Jeopardy";
+    g.onclick=nextRound;bn.append(g);
+  }else bn.classList.add("hidden");
+}
+function nextRound(){
+  if(round===1){round=2;setup();}
+  else openFinal();
+}
+function openClue(ci,r){
+  const k=ci+"-"+r,top=5*mult();
+  cur={ci,r,k,v:(r+1)*mult(),dd:dd.has(k)};
+  used.add(k);renderBoard();
+  $("meta").textContent=board()[ci].c+" for $"+cur.v;
+  $("clue").textContent=board()[ci].q[r][0];
+  $("answer").textContent=board()[ci].q[r][1];
+  $("answer").classList.add("hidden");$("scoring").classList.add("hidden");
+  $("reveal").classList.remove("hidden");
+  if(cur.dd){
+    $("wager").classList.remove("hidden");$("cluearea").classList.add("hidden");
+    pick=null;$("ddamt").value=0;$("ddmax").textContent="Pick the team that chose this tile.";
+    const row=$("ddteams");row.innerHTML="";
+    teams.forEach((t,i)=>{const b=document.createElement("button");b.className="pickt";b.textContent=t.n||"Team";
+      b.onclick=()=>{pick=i;[...row.children].forEach(c=>c.classList.remove("on"));b.classList.add("on");
+        cur.max=Math.max(t.s,top);$("ddmax").textContent="Wager up to $"+cur.max+".";$("ddamt").max=cur.max;};row.append(b);});
+  }else{$("wager").classList.add("hidden");$("cluearea").classList.remove("hidden");}
+  $("dlg").showModal();
+}
+$("ddgo").onclick=()=>{
+  if(pick===null)return;
+  let w=Math.max(0,Math.min(cur.max,parseInt($("ddamt").value)||0));
+  cur.w=w;$("wager").classList.add("hidden");$("cluearea").classList.remove("hidden");
+  $("meta").textContent="Daily Double: "+(teams[pick].n||"Team")+" wagers $"+w;
+};
+function judge(a,list,amt){
+  a.innerHTML="";
+  list.forEach(t=>{
+    const row=document.createElement("div");row.className="row";
+    const nm=document.createElement("b");nm.textContent=t.n||"Team";
+    const p=document.createElement("button");p.className="plus";p.textContent="+$"+amt(t);
+    const m=document.createElement("button");m.className="minus";m.textContent="-$"+amt(t);
+    const lock=()=>{p.disabled=m.disabled=true;updateScores();};
+    p.onclick=()=>{t.s+=amt(t);lock();};
+    m.onclick=()=>{t.s-=amt(t);lock();};
+    row.append(nm,p,m);a.append(row);
+  });
+}
+$("reveal").onclick=()=>{
+  $("answer").classList.remove("hidden");$("reveal").classList.add("hidden");
+  judge($("award"),cur.dd?[teams[pick]]:teams,()=>cur.dd?cur.w:cur.v);
+  $("scoring").classList.remove("hidden");
+};
+$("done").onclick=()=>$("dlg").close();
+function openFinal(){
+  round=3;renderBoard();
+  $("fcat").textContent=FINAL.c;$("fq").textContent=FINAL.q;$("fa").textContent=FINAL.a;
+  ["fclue","fa","fj","fwin"].forEach(i=>$(i).classList.add("hidden"));
+  $("fshow").classList.remove("hidden");$("fwag").classList.remove("hidden");$("fclue").classList.add("hidden");
+  const w=$("fw");w.innerHTML="";
+  teams.forEach(t=>{
+    const row=document.createElement("div");row.className="row";
+    const nm=document.createElement("b");nm.textContent=(t.n||"Team")+" ($"+t.s+")";
+    row.append(nm);
+    if(t.s>0){const i=document.createElement("input");i.type="number";i.min=0;i.max=t.s;i.value=0;i.setAttribute("aria-label",(t.n||"Team")+" wager");t.wi=i;row.append(i);}
+    else{t.wi=null;const o=document.createElement("span");o.textContent="Sits out";row.append(o);}
+    w.append(row);
+  });
+  $("fin").showModal();
+}
+$("fgo").onclick=()=>{
+  teams.forEach(t=>{t.w=t.wi?Math.max(0,Math.min(t.s,parseInt(t.wi.value)||0)):0;});
+  $("fwag").classList.add("hidden");$("fclue").classList.remove("hidden");
+};
+$("fshow").onclick=()=>{
+  $("fa").classList.remove("hidden");$("fshow").classList.add("hidden");
+  const f=teams.filter(t=>t.wi);
+  judge($("fj"),f,t=>t.w);$("fj").classList.remove("hidden");
+  const win=$("fwin");win.classList.remove("hidden");
+  const btn=document.createElement("button");btn.className="primary";btn.textContent="Crown the winner";
+  btn.onclick=()=>{const m=Math.max(...teams.map(t=>t.s));win.textContent="Winner: "+teams.filter(t=>t.s===m).map(t=>t.n||"Team").join(" and ")+" with $"+m+"!";};
+  win.textContent="";win.append(btn);
+};
+$("fclose").onclick=()=>$("fin").close();
+function arm(b,label,fn){
+  b.onclick=()=>{
+    if(b.dataset.arm){delete b.dataset.arm;b.textContent=b._l;fn();}
+    else{b._l=label();b.dataset.arm="1";b.textContent="Tap again to confirm";setTimeout(()=>{if(b.dataset.arm){delete b.dataset.arm;b.textContent=b._l;}},3000);}
+  };
+}
+arm($("reset"),()=>"New game",init);
+function lights(){
+  const L=$("lights");L.innerHTML="";
+  const w=L.clientWidth,h=L.clientHeight,x0=w*.04,x1=w*.96,y0=h*.04,y1=h*.96,st=Math.max(34,Math.min(w,h)*.06),C=["#ff3b4e","#ffd34d","#4be28a","#4cb8ff","#fff3d6"];
+  let i=0;
+  const add=(x,y)=>{const b=document.createElement("i");b.style.cssText="left:"+x+"px;top:"+y+"px;--c:"+C[i++%5]+";animation-delay:"+(Math.random()*2).toFixed(2)+"s;animation-duration:"+(1.2+Math.random()*1.6).toFixed(2)+"s";L.append(b);};
+  for(let x=x0;x<=x1;x+=st){add(x,y0);add(x,y1);}
+  for(let y=y0+st;y<y1-st/2;y+=st){add(x0,y);add(x1,y);}
+}
+lights();addEventListener("resize",lights);
+$("addt").onclick=()=>{if(teams.length<6){teams.push({n:"Team "+["Rudolph","Dasher","Blitzen","Prancer","Vixen","Comet"][teams.length],s:0});renderTeams();}};
+arm($("remt"),()=>"Remove last team",()=>{if(teams.length>2){teams.pop();renderTeams();}});
+arm($("next"),()=>$("next").textContent,()=>{if(round<3)nextRound();else openFinal();});
+init();
+</script>
+</body>
+</html>
